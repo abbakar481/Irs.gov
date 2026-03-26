@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Pay your taxes. Get your refund status. Find IRS forms and answers to tax questions. We help you understand and meet your federal tax responsibilities.">
+  <title>Internal Revenue Service | An official website of the United States government</title>
+  <link rel="icon" href="/themes/custom/pup_base/favicon.ico" type="image/x-icon">
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- RESET & GLOBAL ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --color-primary: #00599C;
+      --color-primary-dark: #003b6f;
+      --color-accent-gold: #C7A97B;
+      --color-gray-dark: #1B1B1B;
+      --color-gray-medium: #4d4d4d;
+      --color-gray-light: #f5f5f5;
+      --color-border: #DFE1E2;
+      --color-white: #ffffff;
+      --color-alert-bg: #e7f6f8;
+      --color-alert-border: #087591;
+      --font-sans: 'Segoe UI', Roboto, system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+      --spacing-xs: 0.5rem;
+      --spacing-sm: 1rem;
+      --spacing-md: 1.5rem;
+      --spacing-lg: 2rem;
+      --spacing-xl: 3rem;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+      --border-radius: 4px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      color: var(--color-gray-dark);
+      background-color: var(--color-white);
+    }
+
+    a {
+      color: var(--color-primary);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ----- UTILITY CLASSES (BEM compatible) ----- */
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--spacing-sm);
+      padding-right: var(--spacing-sm);
+    }
+
+    /* ----- OFFICIAL BANNER (USA) ----- */
+    .official-banner {
+      background-color: #f0f0f0;
+      border-bottom: 1px solid var(--color-border);
+      font-size: 0.875rem;
+    }
+    .official-banner__content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      gap: var(--spacing-xs);
+    }
+    .official-banner__flag {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .official-banner__flag img {
+      width: 24px;
+    }
+    .official-banner__text {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: baseline;
+    }
+    .official-banner__btn {
+      background: none;
+      border: none;
+      color: var(--color-primary);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.875rem;
+      padding: 0.25rem 0.5rem;
+    }
+    .official-banner__info {
+      background: var(--color-white);
+      padding: var(--spacing-sm);
+      margin-top: 0.5rem;
+      border-top: 1px solid var(--color-border);
+      display: none;
+    }
+    .official-banner__info.open {
+      display: block;
+    }
+    .official-banner__grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+    }
+    @media (min-width: 768px) {
+      .official-banner__grid {
+        flex-direction: row;
+        gap: var(--spacing-xl);
+      }
+    }
+
+    /* ----- HEADER MAIN ----- */
+    .header {
+      background: var(--color-white);
+      border-bottom: 1px solid var(--color-border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--color-white);
+    }
+    .header__row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-sm) 0;
+      gap: var(--spacing-sm);
+    }
+    .header__logo {
+      flex-shrink: 0;
+    }
+    .header__logo img {
+      height: 48px;
+      width: auto;
+    }
+    .header__actions {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      margin-left: auto;
+    }
+    /* language switcher & sign in */
+    .dropdown {
+      position: relative;
+    }
+    .dropdown__toggle {
+      background: none;
+      border: none;
+      font-weight: 500;
+      padding: 0.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.9rem;
+      color: var(--color-gray-dark);
+    }
+    .dropdown__menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: var(--color-white);
+      box-shadow: var(--shadow-sm);
+      border-radius: var(--border-radius);
+      min-width: 200px;
+      display: none;
+      z-index: 100;
+      padding: 0.5rem 0;
+      border: 1px solid var(--color-border);
+    }
+    .dropdown__menu.open {
+      display: block;
+    }
+    .dropdown__menu a, .dropdown__menu button {
+      display: block;
+      padding: 0.5rem 1rem;
+      color: var(--color-gray-dark);
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      font-size: 0.875rem;
+    }
+    .dropdown__menu a:hover, .dropdown__menu button:hover {
+      background-color: var(--color-gray-light);
+    }
+    .info-menu {
+      display: flex;
+      gap: var(--spacing-sm);
+      align-items: center;
+    }
+    .info-menu__link {
+      font-size: 0.875rem;
+    }
+
+    /* mobile controls */
+    .mobile-controls {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    .mobile-controls__btn {
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+      color: var(--color-gray-dark);
+      padding: 0.25rem;
+    }
+    @media (min-width: 992px) {
+      .mobile-controls { display: none; }
+      .header__actions { display: flex; }
+    }
+    @media (max-width: 991px) {
+      .desktop-only { display: none; }
+      .header__actions { display: none; }
+    }
+
+    /* search collapsible mobile */
+    .search-collapse {
+      display: none;
+      padding: var(--spacing-sm);
+      background: var(--color-gray-light);
+      border-top: 1px solid var(--color-border);
+    }
+    .search-collapse.open {
+      display: block;
+    }
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .search-form__input {
+      flex: 1;
+      padding: 0.75rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius);
+    }
+    .search-form__btn {
+      background: var(--color-primary);
+      color: white;
+      border: none;
+      padding: 0 1rem;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+    }
+
+    /* desktop mega nav */
+    .mega-nav {
+      background: var(--color-white);
+      border-top: 1px solid var(--color-border);
+    }
+    .mega-nav__list {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+    }
+    .mega-nav__item {
+      position: relative;
+    }
+    .mega-nav__link {
+      display: block;
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: var(--color-gray-dark);
+    }
+    .mega-nav__submenu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: var(--color-white);
+      box-shadow: var(--shadow-sm);
+      width: 720px;
+      max-width: 90vw;
+      display: none;
+      z-index: 200;
+      padding: var(--spacing-md);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+    }
+    .mega-nav__item:hover .mega-nav__submenu,
+    .mega-nav__item:focus-within .mega-nav__submenu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-md);
+    }
+    .mega-col {
+      flex: 1;
+      min-width: 180px;
+    }
+    .mega-col__title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--color-gray-dark);
+    }
+    .mega-col a {
+      display: block;
+      padding: 0.25rem 0;
+      font-size: 0.875rem;
+    }
+
+    /* mobile accordion menu */
+    .mobile-menu-panel {
+      background: var(--color-white);
+      border-top: 1px solid var(--color-border);
+      display: none;
+    }
+    .mobile-menu-panel.open {
+      display: block;
+    }
+    .accordion-item {
+      border-bottom: 1px solid var(--color-border);
+    }
+    .accordion-title {
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+      padding: 1rem;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+    }
+    .accordion-content {
+      display: none;
+      padding: 0 1rem 1rem 1rem;
+    }
+    .accordion-content.open {
+      display: block;
+    }
+    .accordion-content ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    .accordion-content li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-lg);
+      margin: var(--spacing-lg) 0;
+    }
+    @media (min-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .hero-card {
+      background: var(--color-gray-light);
+      border-radius: 12px;
+      padding: var(--spacing-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-card--gold-accent {
+      border-left: 4px solid var(--color-accent-gold);
+    }
+    .hero-card__title {
+      font-size: 1.75rem;
+      margin-bottom: var(--spacing-sm);
+    }
+    .checklist {
+      list-style: none;
+      margin: var(--spacing-md) 0;
+    }
+    .checklist li {
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 30px;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--color-primary);
+      color: white;
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    /* top tasks cards */
+    .top-tasks {
+      margin: var(--spacing-xl) 0;
+    }
+    .tasks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--spacing-md);
+      list-style: none;
+      padding: 0;
+    }
+    .task-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      transition: box-shadow 0.2s;
+    }
+    .task-card a {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      padding: var(--spacing-md);
+      font-weight: 500;
+      color: var(--color-gray-dark);
+    }
+    .task-card i {
+      font-size: 1.5rem;
+      color: var(--color-primary);
+    }
+
+    /* carousel base */
+    .carousel {
+      margin: var(--spacing-xl) 0;
+    }
+    .carousel__wrapper {
+      position: relative;
+    }
+    .carousel__track {
+      display: flex;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      gap: var(--spacing-md);
+      scrollbar-width: thin;
+      padding: 0.5rem 0;
+    }
+    .carousel__slide {
+      flex: 0 0 280px;
+      background: var(--color-white);
+      border-radius: 12px;
+      border: 1px solid var(--color-border);
+      padding: var(--spacing-md);
+      transition: transform 0.2s;
+    }
+    .carousel__slide img {
+      border-radius: 8px;
+      margin-bottom: var(--spacing-sm);
+    }
+    .carousel__slide h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .carousel__controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--spacing-sm);
+      margin-bottom: var(--spacing-sm);
+    }
+    .carousel__btn {
+      background: var(--color-gray-light);
+      border: none;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      border-radius: 30px;
+    }
+
+    /* alerts */
+    .alert-banner {
+      display: flex;
+      gap: var(--spacing-sm);
+      background: var(--color-alert-bg);
+      border-left: 8px solid var(--color-alert-border);
+      padding: var(--spacing-sm) var(--spacing-md);
+      margin: var(--spacing-md) 0;
+      align-items: center;
+    }
+    .alert-banner__icon {
+      font-size: 2rem;
+    }
+
+    /* footer */
+    .footer {
+      background: #f8f8f8;
+      margin-top: var(--spacing-xl);
+      border-top: 1px solid var(--color-border);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--spacing-lg);
+      padding: var(--spacing-xl) 0;
+    }
+    .footer-col h4 {
+      margin-bottom: var(--spacing-sm);
+      font-size: 1rem;
+    }
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+    }
+    .footer-col li {
+      margin-bottom: 0.5rem;
+    }
+    .social-icons {
+      display: flex;
+      gap: var(--spacing-sm);
+      justify-content: flex-end;
+      margin: var(--spacing-md) 0;
+    }
+    .social-icons a {
+      font-size: 1.75rem;
+      color: var(--color-gray-medium);
+    }
+    .footer-bottom {
+      border-top: 1px solid var(--color-border);
+      padding: var(--spacing-md) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    @media (max-width: 767px) {
+      .footer-bottom {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="visually-hidden">Skip to main content</a>
+
+  <!-- OFFICIAL BANNER -->
+  <div class="official-banner">
+    <div class="container">
+      <div class="official-banner__content">
+        <div class="official-banner__flag">
+          <img src="/themes/custom/pup_base/images/us_flag_small.png" alt="US flag">
+          <span>An official website of the United States government</span>
+        </div>
+        <button class="official-banner__btn" id="howYouKnowBtn">Here's how you know <i class="fas fa-chevron-down"></i></button>
+      </div>
+      <div id="govInfo" class="official-banner__info">
+        <div class="official-banner__grid">
+          <div><strong>Official websites use .gov</strong><br>A .gov website belongs to an official government organization in the United States.</div>
+          <div><strong>Secure .gov websites use HTTPS</strong><br>A lock (🔒) or https:// means you’ve safely connected to the .gov website.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+      <div class="header__row">
+        <div class="header__logo">
+          <a href="/"><img src="/themes/custom/pup_base/IRS-Logo.svg" alt="IRS"></a>
+        </div>
+        <div class="header__actions desktop-only">
+          <div class="dropdown">
+            <button class="dropdown__toggle" id="langToggle">English <i class="fas fa-chevron-down"></i></button>
+            <div class="dropdown__menu" id="langMenu">
+              <a href="/es">Español</a><a href="/zh-hans">中文 (简体)</a><a href="/zh-hant">中文 (繁體)</a><a href="/ko">한국어</a><a href="/ru">Русский</a><a href="/vi">Tiếng Việt</a><a href="/ht">Kreyòl ayisyen</a>
+            </div>
+          </div>
+          <div class="info-menu">
+            <a href="/help/let-us-help-you" class="info-menu__link">Help</a>
+            <a href="/newsroom" class="info-menu__link">News</a>
+            <a href="/tax-professionals" class="info-menu__link">Tax Pros</a>
+            <div class="dropdown">
+              <button class="dropdown__toggle">Sign in <i class="fas fa-chevron-down"></i></button>
+              <div class="dropdown__menu signin-dropdown">
+                <a href="https://sa.www4.irs.gov/ola" class="btn btn-primary">Individual</a>
+                <a href="https://sa.www4.irs.gov/bola" class="btn btn-primary">Business</a>
+                <a href="https://sa.www4.irs.gov/taxpro" class="btn btn-primary">Tax Pro</a>
+                <div><strong>Access your tax information with an IRS account.</strong><br>Refunds • Payments • Tax records</div>
+                <a href="/your-account">Create account</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mobile-controls">
+          <button class="mobile-controls__btn" id="searchMobileBtn"><i class="fas fa-search"></i></button>
+          <button class="mobile-controls__btn" id="menuMobileBtn"><i class="fas fa-bars"></i></button>
+        </div>
+      </div>
+    </div>
+    <!-- mobile search collapse -->
+    <div id="mobileSearchCollapse" class="search-collapse">
+      <form class="search-form" action="/site-index-search" method="get">
+        <input type="text" name="search" placeholder="Search" class="search-form__input" aria-label="Search">
+        <button type="submit" class="search-form__btn">Search</button>
+      </form>
+    </div>
+    <!-- desktop mega navigation -->
+    <nav class="mega-nav desktop-only">
+      <div class="container">
+        <ul class="mega-nav__list">
+          <li class="mega-nav__item"><a href="/filing" class="mega-nav__link">File</a>
+            <div class="mega-nav__submenu"><div class="mega-col"><span class="mega-col__title">INFORMATION FOR…</span><a href="/individual-tax-filing">Individuals</a><a href="/businesses">Business and self-employed</a><a href="/charities-and-nonprofits">Charities and nonprofits</a><a href="/individuals/international-taxpayers">International filers</a><a href="/retirement-plans">Retirement</a></div><div class="mega-col"><span class="mega-col__title">FILING FOR INDIVIDUALS</span><a href="/filing/individuals/how-to-file">How to file</a><a href="/filing/individuals/when-to-file">When to file</a><a href="/filing/where-to-file-tax-returns-addresses-listed-by-return-type">Where to file</a></div></div>
+          </li>
+          <li class="mega-nav__item"><a href="/payments" class="mega-nav__link">Pay</a>
+            <div class="mega-nav__submenu"><div class="mega-col"><span class="mega-col__title">PAY BY</span><a href="/payments/direct-pay-with-bank-account">Bank Account (Direct Pay)</a><a href="/payments/online-payment-agreement-application">Payment Plan</a><a href="/payments/eftps-the-electronic-federal-tax-payment-system">EFTPS</a></div><div class="mega-col"><span class="mega-col__title">POPULAR</span><a href="/your-account">Your Online Account</a><a href="/individuals/tax-withholding-estimator">Tax Withholding Estimator</a><a href="/businesses/small-businesses-self-employed/estimated-taxes">Estimated Taxes</a></div></div>
+          </li>
+          <li class="mega-nav__item"><a href="/refunds" class="mega-nav__link">Refunds</a>
+            <div class="mega-nav__submenu"><div class="mega-col"><a href="/refunds/about-refunds">About refunds</a><a href="/refunds/get-your-refund-faster-tell-irs-to-direct-deposit-your-refund-to-one-two-or-three-accounts">Direct deposit</a><a href="/taxtopics/tc203">Reduced refunds</a><a href="/filing/wheres-my-amended-return">Where’s my amended return?</a></div></div>
+          </li>
+          <li class="mega-nav__item"><a href="/credits-and-deductions" class="mega-nav__link">Credits & Deductions</a>
+            <div class="mega-nav__submenu"><div class="mega-col"><span class="mega-col__title">INFORMATION FOR...</span><a href="/credits-and-deductions-for-individuals">Individuals</a><a href="/credits-deductions/businesses">Businesses & Self-Employed</a></div><div class="mega-col"><span class="mega-col__title">POPULAR</span><a href="/credits-deductions/individuals/earned-income-tax-credit-eitc">Earned Income Credit</a><a href="/credits-deductions/individuals/child-tax-credit">Child Tax Credit</a><a href="/credits-deductions/clean-vehicle-and-energy-credits">Clean Energy Credits</a></div></div>
+          </li>
+          <
